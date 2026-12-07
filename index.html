@@ -604,7 +604,7 @@ if (!parsed || typeof parsed !== 'object') {
 parsed = {
 activeClassId: fallbackClass.id,
 classes: [fallbackClass],
-teacherProfile: { name: 'Zaher Rayhan', designation: 'Assistant Teacher', subject: 'Mathematics', phone: '', photo: '' },
+teacherProfile: { name: '', designation: '', subject: '', phone: '', photo: '' },
 customDesignations: ['Assistant Teacher', 'Lecturer'],
 pinCode: '',
 pinEnabled: false,
@@ -622,7 +622,7 @@ parsed.classes = [fallbackClass];
 if (!parsed.teacherProfile || typeof parsed.teacherProfile !== 'object') {
 parsed.teacherProfile = parsed.profile && typeof parsed.profile === 'object'
 ? parsed.profile
-: { name: 'Zaher Rayhan', designation: 'Assistant Teacher', subject: 'Mathematics', phone: '', photo: '' };
+: { name: '', designation: '', subject: '', phone: '', photo: '' };
 }
 if (typeof parsed.teacherProfile.photo !== 'string') parsed.teacherProfile.photo = '';
 if (!Array.isArray(parsed.customDesignations) || !parsed.customDesignations.length) {
@@ -832,17 +832,17 @@ parsed.activeClassId = parsed.classes[0].id;
 if (!Array.isArray(parsed.subjectSheets) || !parsed.subjectSheets.length) {
 parsed.subjectSheets = [{
 id: 'stms_default',
-institution: (parsed.classes[0] && parsed.classes[0].institution) || 'Shamsul Hoque Khan School & College',
+institution: '',
 examTitle: 'Test Examination - ' + new Date().getFullYear(),
-className: 'X',
-section: 'E',
-group: 'Science',
-shift: 'Day Shift',
+className: '',
+section: '',
+group: 'N/A',
+shift: '',
 subject: (parsed.teacherProfile && parsed.teacherProfile.subject) || 'Mathematics',
 date: getTodayISO(),
-examiner: (parsed.teacherProfile && parsed.teacherProfile.name) || 'Zaher Rayhan',
-rollStart: 249,
-rollEnd: 310,
+examiner: '',
+rollStart: 1,
+rollEnd: 50,
 rowsPerPage: 40,
 mcqFull: 30,
 cqFull: 70,
@@ -4592,17 +4592,17 @@ var yr = getCurrentYearNum();
 if (!Array.isArray(state.subjectSheets) || !state.subjectSheets.length) {
 state.subjectSheets = [{
 id: 'stms_default',
-institution: 'Your Institution Name',
+institution: '',
 examType: 'Test Examination - ' + yr,
 customExamName: '',
-className: 'X',
-section: 'E',
-group: 'Science',
-shift: 'Day Shift',
-subject: 'Mathematics',
-examiner: (state.teacherProfile && state.teacherProfile.name) || 'Zaher Rayhan',
-rollStart: 249,
-rollEnd: 310,
+className: '',
+section: '',
+group: 'N/A',
+shift: '',
+subject: '',
+examiner: '',
+rollStart: 1,
+rollEnd: 50,
 rowsPerPage: 40,
 quizFull: 40,
 quizPass: 16,
@@ -8469,7 +8469,7 @@ className: shCur.className || 'X',
 section: 'A',
 group: shCur.group || 'Science',
 shift: shCur.shift || 'Day Shift',
-subject: 'Mathematics',
+subject: '',
 examiner: shCur.examiner || (state.teacherProfile && state.teacherProfile.name) || '',
 rollStart: 1,
 rollEnd: 60,
