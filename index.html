@@ -2543,7 +2543,7 @@ return [
 (!hasFullMarks ? '<div style="font-size:11px; color:var(--danger); font-weight:700; margin-bottom:7px;">⚠️ পূর্ণমান (Marks Distribution) দিলে এই বাটনটি সক্রিয় হবে।</div>' : '<div style="margin-bottom:6px;"></div>'),
 '<div style="font-size:11.5px; font-weight:800; color:var(--primary-dark); text-transform:uppercase; margin-bottom:4px;">Marks Distribution (পূর্ণমান)</div>',
 '<div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px; margin-bottom:8px;">',
-'<div><label class="field-label" style="font-size:10.5px;">MWR</label><input type="number" min="0" value="' + escapeHtml(cfg.distMcq != null ? cfg.distMcq : '') + '" placeholder="0" style="text-align:center; padding:6px 3px; font-size:13px;" data-change="hl-dist-num" data-prefix="' + prefix + '" data-field="distMcq" /></div>',
+'<div><label class="field-label" style="font-size:10.5px;">MCQ</label><input type="number" min="0" value="' + escapeHtml(cfg.distMcq != null ? cfg.distMcq : '') + '" placeholder="0" style="text-align:center; padding:6px 3px; font-size:13px;" data-change="hl-dist-num" data-prefix="' + prefix + '" data-field="distMcq" /></div>',
 '<div><label class="field-label" style="font-size:10.5px;">WR</label><input type="number" min="0" value="' + escapeHtml(cfg.distCq != null ? cfg.distCq : '') + '" placeholder="0" style="text-align:center; padding:6px 3px; font-size:13px;" data-change="hl-dist-num" data-prefix="' + prefix + '" data-field="distCq" /></div>',
 '<div><label class="field-label" style="font-size:10.5px;">Practical</label><input type="number" min="0" value="' + escapeHtml(cfg.distPrac != null ? cfg.distPrac : '') + '" placeholder="0" style="text-align:center; padding:6px 3px; font-size:13px;" data-change="hl-dist-num" data-prefix="' + prefix + '" data-field="distPrac" /></div>',
 '<div><label class="field-label" style="font-size:10.5px;">Total</label><input type="number" readonly value="' + (dTot > 0 ? dTot : '') + '" placeholder="0" style="text-align:center; padding:6px 3px; font-size:13px; font-weight:800; opacity:0.85;" /></div>',
@@ -2554,7 +2554,7 @@ return [
 '</div>',
 '<div style="font-size:11.5px; font-weight:800; color:var(--primary-dark); text-transform:uppercase; margin-bottom:4px;">Minimum Required Marks (ন্যূনতম পাস নম্বর)</div>',
 '<div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px;">',
-'<div><label class="field-label" style="font-size:10.5px;">MWR</label><input type="number" min="0" step="0.5" value="' + escapeHtml(cfg.minPassMcq != null ? cfg.minPassMcq : '') + '" placeholder="—" style="text-align:center; padding:6px 3px; font-size:13px;" data-change="hl-min-num" data-prefix="' + prefix + '" data-field="minPassMcq" /></div>',
+'<div><label class="field-label" style="font-size:10.5px;">MCQ</label><input type="number" min="0" step="0.5" value="' + escapeHtml(cfg.minPassMcq != null ? cfg.minPassMcq : '') + '" placeholder="—" style="text-align:center; padding:6px 3px; font-size:13px;" data-change="hl-min-num" data-prefix="' + prefix + '" data-field="minPassMcq" /></div>',
 '<div><label class="field-label" style="font-size:10.5px;">WR</label><input type="number" min="0" step="0.5" value="' + escapeHtml(cfg.minPassCq != null ? cfg.minPassCq : '') + '" placeholder="—" style="text-align:center; padding:6px 3px; font-size:13px;" data-change="hl-min-num" data-prefix="' + prefix + '" data-field="minPassCq" /></div>',
 '<div><label class="field-label" style="font-size:10.5px;">Practical</label><input type="number" min="0" step="0.5" value="' + escapeHtml(cfg.minPassPrac != null ? cfg.minPassPrac : '') + '" placeholder="—" style="text-align:center; padding:6px 3px; font-size:13px;" data-change="hl-min-num" data-prefix="' + prefix + '" data-field="minPassPrac" /></div>',
 '<div><label class="field-label" style="font-size:10.5px;">Total</label><input type="number" min="0" step="0.5" value="' + escapeHtml(cfg.minPassTotal != null ? cfg.minPassTotal : '') + '" placeholder="—" style="text-align:center; padding:6px 3px; font-size:13px; font-weight:800;" data-change="hl-min-num" data-prefix="' + prefix + '" data-field="minPassTotal" /></div>',
@@ -3822,7 +3822,7 @@ out.push(
 if (modelTabSubTab === 'settings') {
 var mtBuiltInOptions = [
 { key: 'showTeacherRow', label: 'Subject Teacher Short Name Row' },
-{ key: 'showMcq', label: 'MWR Column (Per Subject)' },
+{ key: 'showMcq', label: 'MCQ Column (Per Subject)' },
 { key: 'showCq', label: 'WR Column (Per Subject)' },
 { key: 'showPrac', label: 'Practical Column (When Applicable)' },
 { key: 'showSubTotal', label: 'Subject Total Column (Per Subject)' },
@@ -4354,7 +4354,7 @@ out.push(
 if (tabulationSubTab === 'settings') {
 var builtInOptions = [
 { key: 'showTeacherRow', label: 'Subject Teacher Name Row' },
-{ key: 'showMcq', label: 'MWR Column (Per Subject)' },
+{ key: 'showMcq', label: 'MCQ Column (Per Subject)' },
 { key: 'showCq', label: 'WR Column (Per Subject)' },
 { key: 'showSubTotal', label: 'Subject Total Column (Per Subject)' },
 { key: 'showMonthlyTotal', label: 'Total Marks Column (At End)' },
@@ -5258,7 +5258,7 @@ out.push(
 '<input type="text" value="' + escapeHtml(s.teacher || '') + '" placeholder="Teacher\'s Full Name" data-change="upd-sub" data-id="' + s.id + '" data-field="teacher" />',
 '<input type="text" value="' + escapeHtml(s.shortTeacher || '') + '" placeholder="Short Name (e.g. ZR)" data-change="upd-sub" data-id="' + s.id + '" data-field="shortTeacher" />',
 '</div>',
-'<label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--text); cursor:pointer;"><input type="checkbox" ' + (s.hasMcq !== false ? 'checked' : '') + ' data-change="upd-sub-mcq" data-id="' + s.id + '" style="width:16px; height:16px; margin:0; accent-color:var(--primary);" /> Include MWR</label>',
+'<label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--text); cursor:pointer;"><input type="checkbox" ' + (s.hasMcq !== false ? 'checked' : '') + ' data-change="upd-sub-mcq" data-id="' + s.id + '" style="width:16px; height:16px; margin:0; accent-color:var(--primary);" /> Include MCQ</label>',
 '</div>'
 );
 });
@@ -5428,13 +5428,13 @@ return '<option value="' + escapeHtml(opt) + '" ' + (sh.examType === opt ? 'sele
 '<div style="font-size:12.5px; font-weight:800; color:var(--primary-dark); margin-bottom:6px;">Weekly Quiz Full Marks &amp; Pass Mark</div>',
 '<div style="font-size:11.5px; font-weight:800; margin:2px 0 4px;">Full Marks</div>',
 '<div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-bottom:8px;">',
-'<div><label class="field-label">MWR</label><input type="number" value="' + sh.quizMcqFull + '" data-change="stms-num" data-field="quizMcqFull" /></div>',
+'<div><label class="field-label">MCQ</label><input type="number" value="' + sh.quizMcqFull + '" data-change="stms-num" data-field="quizMcqFull" /></div>',
 '<div><label class="field-label">WR</label><input type="number" value="' + sh.quizCqFull + '" data-change="stms-num" data-field="quizCqFull" /></div>',
 '<div><label class="field-label">Total</label><input type="number" value="' + (Number(sh.quizMcqFull || 0) + Number(sh.quizCqFull || 0)) + '" readonly style="opacity:0.85;font-weight:800;" /></div>',
 '</div>',
 '<div style="font-size:11.5px; font-weight:800; margin:2px 0 4px;">Pass Mark</div>',
 '<div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px;">',
-'<div><label class="field-label">MWR</label><input type="number" value="' + sh.quizMcqPass + '" data-change="stms-num" data-field="quizMcqPass" /></div>',
+'<div><label class="field-label">MCQ</label><input type="number" value="' + sh.quizMcqPass + '" data-change="stms-num" data-field="quizMcqPass" /></div>',
 '<div><label class="field-label">WR</label><input type="number" value="' + sh.quizCqPass + '" data-change="stms-num" data-field="quizCqPass" /></div>',
 '<div><label class="field-label">Total</label><input type="number" value="' + sh.quizPass + '" data-change="stms-num" data-field="quizPass" /></div>',
 '</div>',
@@ -5846,7 +5846,7 @@ mtPresetNames.map(function(nm) { return '<option value="' + escapeHtml(nm) + '">
 '<div style="font-size:11.5px; font-weight:800; color:var(--muted); margin-bottom:5px; text-transform:uppercase;">Default Marks</div>',
 '<div class="triple-grid" style="margin-bottom:0; gap:6px;">',
 '<div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:5px 6px;">',
-'<label style="display:flex; align-items:center; justify-content:center; gap:4px; font-size:11.5px; font-weight:800; cursor:pointer; margin-bottom:4px;"><input type="checkbox" id="newMtDefMcqChk" ' + (newMtCompState.mcqOn ? 'checked' : '') + ' data-change="new-mt-def-comp" data-comp="mcq" style="width:14px; height:14px; margin:0; accent-color:var(--primary);" /> MWR</label>',
+'<label style="display:flex; align-items:center; justify-content:center; gap:4px; font-size:11.5px; font-weight:800; cursor:pointer; margin-bottom:4px;"><input type="checkbox" id="newMtDefMcqChk" ' + (newMtCompState.mcqOn ? 'checked' : '') + ' data-change="new-mt-def-comp" data-comp="mcq" style="width:14px; height:14px; margin:0; accent-color:var(--primary);" /> MCQ</label>',
 '<input type="number" id="newMtMcq" value="' + newMtCompState.mcqVal + '" ' + (newMtCompState.mcqOn ? '' : 'disabled') + ' data-input="new-mt-def-val" data-comp="mcq" style="padding:6px 4px; text-align:center; font-size:13.5px;" />',
 '</div>',
 '<div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:5px 6px;">',
@@ -5928,7 +5928,7 @@ out.push(
 '</div>',
 '<div style="display:grid; grid-template-columns:1.2fr 0.7fr 0.7fr 0.7fr; gap:6px; margin-bottom:6px;">',
 '<input type="date" value="' + t.date + '" style="background:var(--card); padding:7px;" data-change="mt-field" data-id="' + t.id + '" data-field="date" />',
-'<input type="number" value="' + sc.mcqFull + '" title="MWR Marks" style="background:var(--card); padding:7px; text-align:center;" data-change="mt-sub-fm" data-id="' + t.id + '" data-sub="' + (curSubObj ? curSubObj.id : '') + '" data-field="mcqFull" />',
+'<input type="number" value="' + sc.mcqFull + '" title="MCQ Marks" style="background:var(--card); padding:7px; text-align:center;" data-change="mt-sub-fm" data-id="' + t.id + '" data-sub="' + (curSubObj ? curSubObj.id : '') + '" data-field="mcqFull" />',
 '<input type="number" value="' + sc.cqFull + '" title="WR Marks" style="background:var(--card); padding:7px; text-align:center;" data-change="mt-sub-fm" data-id="' + t.id + '" data-sub="' + (curSubObj ? curSubObj.id : '') + '" data-field="cqFull" />',
 '<input type="number" value="' + (sc.pracFull || 0) + '" title="Practical Marks" style="background:var(--card); padding:7px; text-align:center;" data-change="mt-sub-fm" data-id="' + t.id + '" data-sub="' + (curSubObj ? curSubObj.id : '') + '" data-field="pracFull" />',
 '</div>',
