@@ -1,0 +1,25 @@
+{
+  "name": "ClassTeacher — Classroom & Quiz Management",
+  "short_name": "ClassTeacher",
+  "description": "Offline-capable Classroom, Attendance, Continuous Assessment, Quiz & Model Test Result Processing App by Zaher Rayhan (Aamader Gonit).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f766e",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
