@@ -269,12 +269,12 @@ detailsSaved: true,
 lastDetailsSavedTime: '',
 lastSubjectsSavedTime: '',
 subjects: [
-{ id: 'sub_1', name: 'Bangla - 1', teacher: '', shortTeacher: '', _0x25f: true },
-{ id: 'sub_2', name: 'Bangla - 2', teacher: '', shortTeacher: '', _0x25f: true },
-{ id: 'sub_3', name: 'English - 1', teacher: '', shortTeacher: '', _0x25f: false },
-{ id: 'sub_4', name: 'English - 2', teacher: '', shortTeacher: '', _0x25f: false },
-{ id: 'sub_5', name: 'Mathematics', teacher: '', shortTeacher: '', _0x25f: true },
-{ id: 'sub_6', name: 'Higher Math', teacher: '', shortTeacher: '', _0x25f: true }
+{ id: 'sub_1', name: 'Bangla - 1', teacher: '', shortTeacher: '', hasMcq: true },
+{ id: 'sub_2', name: 'Bangla - 2', teacher: '', shortTeacher: '', hasMcq: true },
+{ id: 'sub_3', name: 'English - 1', teacher: '', shortTeacher: '', hasMcq: false },
+{ id: 'sub_4', name: 'English - 2', teacher: '', shortTeacher: '', hasMcq: false },
+{ id: 'sub_5', name: 'Mathematics', teacher: '', shortTeacher: '', hasMcq: true },
+{ id: 'sub_6', name: 'Higher Math', teacher: '', shortTeacher: '', hasMcq: true }
 ],
 students: [],
 quizzes: [
@@ -282,20 +282,20 @@ quizzes: [
 ],
 marks: {},
 modelTests: [
-{ id: 'mt_1', _0x4ae: 'Pre-Test Model Exam', date: _0xc1, mcqFull: 30, cqFull: 70, pracFull: 0 }
+{ id: 'mt_1', title: 'Pre-Test Model Exam', date: _0xc1, mcqFull: 30, cqFull: 70, pracFull: 0 }
 ],
 modelMarks: {},
 semesters: ['Half Yearly', 'Annual'],
 activeSemester: 'Half Yearly',
 attendance: {
-halfYearly: { workingDays: 103, _0xb9: ['Jan','Feb','Mar','Apr','May','Jun'], records: {} },
-annual: { workingDays: 103, _0xb9: ['Jul','Aug','Sep','Oct','Nov','Dec'], records: {} }
+halfYearly: { workingDays: 103, months: ['Jan','Feb','Mar','Apr','May','Jun'], records: {} },
+annual: { workingDays: 103, months: ['Jul','Aug','Sep','Oct','Nov','Dec'], records: {} }
 },
 attTerms: [
-{ id: 'halfYearly', label: 'Half-Yearly', _0x2a8: 'Jan – Jun', _0xb9: ['Jan','Feb','Mar','Apr','May','Jun'] },
-{ id: 'annual', label: 'Annual', _0x2a8: 'Jul – Dec', _0xb9: ['Jul','Aug','Sep','Oct','Nov','Dec'] }
+{ id: 'halfYearly', label: 'Half-Yearly', desc: 'Jan – Jun', months: ['Jan','Feb','Mar','Apr','May','Jun'] },
+{ id: 'annual', label: 'Annual', desc: 'Jul – Dec', months: ['Jul','Aug','Sep','Oct','Nov','Dec'] }
 ],
-attEvalDist: { _0x200: 15, _0x165: 10, _0x166: 5, _0x167: 20 },
+attEvalDist: { pres: 15, diary: 10, punc: 5, oth: 20 },
 attSlabs: [
 { minPct: 100, pts: 15 },
 { minPct: 98, pts: 14 },
@@ -357,7 +357,7 @@ customColumns: [],
 signatures: ['Class Teacher', 'Coordinator', 'Assistant Headmaster', 'Principal']
 },
 conversionScale: 20,
-_0x28e: {
+convPrefs: {
 sheetTitle: 'Semester Quiz Conversion Sheet',
 isCustomScale: false,
 customScale: 40,
@@ -485,10 +485,15 @@ subItem.hasMcq = !/^english\s*[-–]?\s*[12]$/i.test(String(subItem.name || '').
 }
 });
 if (!Array.isArray(_0x13e.students)) _0x13e.students = [];
+_0x13e.students.forEach(function(_0x5c4) {
+if (_0x5c4 && typeof _0x5c4 === 'object' && (_0x5c4.roll == null || _0x5c4.roll === '') && typeof _0x5c4._0x172 !== 'undefined') {
+_0x5c4.roll = _0x5c4._0x172;
+}
+});
 if (!Array.isArray(_0x13e.quizzes)) _0x13e.quizzes = [];
 if (!_0x13e.marks || typeof _0x13e.marks !== 'object') _0x13e.marks = {};
 if (!Array.isArray(_0x13e.modelTests) || !_0x13e.modelTests.length) {
-_0x13e.modelTests = [{ id: 'mt_1', _0x4ae: 'Pre-Test Model Exam', date: _0x9(), mcqFull: 30, cqFull: 70, pracFull: 0 }];
+_0x13e.modelTests = [{ id: 'mt_1', title: 'Pre-Test Model Exam', date: _0x9(), mcqFull: 30, cqFull: 70, pracFull: 0 }];
 }
 if (!_0x13e.modelMarks || typeof _0x13e.modelMarks !== 'object') _0x13e.modelMarks = {};
 _0x13e.modelTests.forEach(function(_0x17a) {
@@ -511,18 +516,18 @@ if (!_0x13e.activeSemester) _0x13e.activeSemester = _0x13e.semesters[0];
 if (!_0x13e.attendance || typeof _0x13e.attendance !== 'object') {
 _0x13e.attendance = { halfYearly: { workingDays: 103, records: {} }, annual: { workingDays: 103, records: {} } };
 }
-if (!_0x13e.attendance.halfYearly) _0x13e.attendance.halfYearly = { workingDays: 103, _0xb9: ['Jan','Feb','Mar','Apr','May','Jun'], records: {} };
-if (!_0x13e.attendance.annual) _0x13e.attendance.annual = { workingDays: 103, _0xb9: ['Jul','Aug','Sep','Oct','Nov','Dec'], records: {} };
+if (!_0x13e.attendance.halfYearly) _0x13e.attendance.halfYearly = { workingDays: 103, months: ['Jan','Feb','Mar','Apr','May','Jun'], records: {} };
+if (!_0x13e.attendance.annual) _0x13e.attendance.annual = { workingDays: 103, months: ['Jul','Aug','Sep','Oct','Nov','Dec'], records: {} };
 if (!Array.isArray(_0x13e.attendance.halfYearly.months) || !_0x13e.attendance.halfYearly.months.length) _0x13e.attendance.halfYearly.months = ['Jan','Feb','Mar','Apr','May','Jun'];
 if (!Array.isArray(_0x13e.attendance.annual.months) || !_0x13e.attendance.annual.months.length) _0x13e.attendance.annual.months = ['Jul','Aug','Sep','Oct','Nov','Dec'];
 if (!Array.isArray(_0x13e.attTerms) || !_0x13e.attTerms.length) {
 _0x13e.attTerms = [
-{ id: 'halfYearly', label: 'Half-Yearly', _0x2a8: 'Jan – Jun', _0xb9: ['Jan','Feb','Mar','Apr','May','Jun'] },
-{ id: 'annual', label: 'Annual', _0x2a8: 'Jul – Dec', _0xb9: ['Jul','Aug','Sep','Oct','Nov','Dec'] }
+{ id: 'halfYearly', label: 'Half-Yearly', desc: 'Jan – Jun', months: ['Jan','Feb','Mar','Apr','May','Jun'] },
+{ id: 'annual', label: 'Annual', desc: 'Jul – Dec', months: ['Jul','Aug','Sep','Oct','Nov','Dec'] }
 ];
 }
 if (!_0x13e.attEvalDist || typeof _0x13e.attEvalDist !== 'object') {
-_0x13e.attEvalDist = { _0x200: 15, _0x165: 10, _0x166: 5, _0x167: 20 };
+_0x13e.attEvalDist = { pres: 15, diary: 10, punc: 5, oth: 20 };
 }
 if (typeof _0x13e.attEvalDist.pres !== 'number') _0x13e.attEvalDist.pres = 15;
 if (typeof _0x13e.attEvalDist.diary !== 'number') _0x13e.attEvalDist.diary = 10;
@@ -1084,7 +1089,7 @@ var _0x14d = false;
 var _0x14e = false;
 function _0x28(_0x1ac) {
 if (!_0x1ac.attEvalDist || typeof _0x1ac.attEvalDist !== 'object') {
-_0x1ac.attEvalDist = { _0x200: 15, _0x165: 10, _0x166: 5, _0x167: 20 };
+_0x1ac.attEvalDist = { pres: 15, diary: 10, punc: 5, oth: 20 };
 }
 return _0x1ac.attEvalDist;
 }
@@ -1154,15 +1159,15 @@ var _0x157 = termId || _0x114 || 'halfYearly';
 if (!_0x1ac.attendance || typeof _0x1ac.attendance !== 'object') _0x1ac.attendance = {};
 if (!Array.isArray(_0x1ac.attTerms) || !_0x1ac.attTerms.length) {
 _0x1ac.attTerms = [
-{ id: 'halfYearly', label: 'Half-Yearly', _0x2a8: 'Jan – Jun', _0xb9: ['Jan','Feb','Mar','Apr','May','Jun'] },
-{ id: 'annual', label: 'Annual', _0x2a8: 'Jul – Dec', _0xb9: ['Jul','Aug','Sep','Oct','Nov','Dec'] }
+{ id: 'halfYearly', label: 'Half-Yearly', desc: 'Jan – Jun', months: ['Jan','Feb','Mar','Apr','May','Jun'] },
+{ id: 'annual', label: 'Annual', desc: 'Jul – Dec', months: ['Jul','Aug','Sep','Oct','Nov','Dec'] }
 ];
 }
 var _0x158 = _0x1ac.attTerms.find(function(t) { return t.id === _0x157; }) || _0x1ac.attTerms[0];
 if (!_0x1ac.attendance[_0x158.id]) {
 _0x1ac.attendance[_0x158.id] = {
 workingDays: 103,
-_0xb9: (_0x158.months && _0x158.months.length) ? _0x158.months.slice() : ['Jan','Feb','Mar','Apr','May','Jun'],
+months: (_0x158.months && _0x158.months.length) ? _0x158.months.slice() : ['Jan','Feb','Mar','Apr','May','Jun'],
 records: {}
 };
 }
@@ -1194,7 +1199,7 @@ var _0x166 = (_0x145.punc === '' || _0x145.punc == null) ? _0x15c : (Number(_0x1
 var _0x167 = (_0x145.oth === '' || _0x145.oth == null) ? _0x15d : (Number(_0x145.oth) || 0);
 var _0x168 = _0x164 + _0x165 + _0x166 + _0x167;
 var _0x169 = (Number(_0x154.pres) || 0) + _0x15b + _0x15c + _0x15d;
-return { _0x160: _0x160, _0x162: _0x162, _0x163: _0x163, _0x164: _0x164, _0x165: _0x165, _0x166: _0x166, _0x167: _0x167, _0x32a: _0x168, _0x169: _0x169 };
+return { absDays: _0x160, presDays: _0x162, pct: _0x163, presence: _0x164, diary: _0x165, punc: _0x166, oth: _0x167, total: _0x168, maxTotal: _0x169 };
 }
 function _0x2f(_0x1ac, _0x172, _0x342, isDecimal) {
 var _0x16a = 0, totFm = 0;
@@ -1209,7 +1214,7 @@ totFm += (Number(_0x1b9.fullMarks) || 40);
 });
 var _0xc4 = totFm > 0 ? (_0x16a / totFm) * _0x342 : 0;
 var _0x16b = totFm > 0 ? (isDecimal ? Number(_0xc4.toFixed(2)) : Math.round(_0xc4)) : 0;
-return { _0x16a: _0x16a, totFm: totFm, _0x16b: _0x16b, _0x163: totFm > 0 ? ((_0x16a / totFm) * 100).toFixed(1) : '0.0' };
+return { totObt: _0x16a, totFm: totFm, conv: _0x16b, pct: totFm > 0 ? ((_0x16a / totFm) * 100).toFixed(1) : '0.0' };
 }
 function _0x30(_0x1ac, text, isModel, _0x148) {
 var _0x16c = _0x8(text || '');
@@ -1227,7 +1232,7 @@ if (!_0x16e.hasOwnProperty(_0x171)) return;
 var _0x172 = _0x16e[_0x171];
 var _0x173 = _0x9a[2].trim();
 if (/^(a|ab|abs|absent)$/i.test(_0x173)) {
-_0x31(_0x1ac, _0x172, { _0x175: '', _0x176: '', _0x177: '', absent: true }, isModel);
+_0x31(_0x1ac, _0x172, { mcq: '', cq: '', prac: '', absent: true }, isModel);
 _0x16f++;
 return;
 }
@@ -1237,12 +1242,12 @@ if (isModel) {
 var _0x175 = _0x174.length >= 2 ? Number(_0x174[0]) : '';
 var _0x176 = _0x174.length >= 2 ? Number(_0x174[1]) : Number(_0x174[0]);
 var _0x177 = (_0x148 && _0x174.length >= 3) ? Number(_0x174[2]) : '';
-_0x31(_0x1ac, _0x172, { _0x175: _0x175, _0x176: _0x176, _0x177: _0x177, absent: false }, true);
+_0x31(_0x1ac, _0x172, { mcq: _0x175, cq: _0x176, prac: _0x177, absent: false }, true);
 _0x16f++;
 } else {
 var _0x178 = _0x174.length >= 2 ? Number(_0x174[0]) : '';
 var _0x179 = _0x174.length >= 2 ? Number(_0x174[1]) : Number(_0x174[0]);
-_0x31(_0x1ac, _0x172, { _0x175: _0x178, _0x176: _0x179, absent: false }, false);
+_0x31(_0x1ac, _0x172, { mcq: _0x178, cq: _0x179, absent: false }, false);
 _0x16f++;
 }
 });
@@ -1309,7 +1314,7 @@ else if (typeof _0x17b[_0x182] === 'undefined') _0x17b[_0x182] = '';
 });
 } else {
 _0x1ac.students.push({
-_0x172: _0x172,
+roll: _0x172,
 name: name,
 gender: (_0x18a.gender && /female|মেয়ে|মেয়ে|ছাত্রী/i.test(_0x18a.gender)) ? 'Female' : 'Male',
 isSample: false,
@@ -1392,7 +1397,7 @@ var _0x172 = parseInt(_0x9a[1], 10);
 if (!_0x172) return;
 var _0x18c = l.replace(/^[\s\d০-৯]+[\s,:\-|\t]+/, '').trim();
 var _0x10a = _0x18c.split(/[,|\t]+/).map(function(x) { return x.trim(); });
-var _0x18a = { _0x172: _0x172, name: _0x10a[0] || '' };
+var _0x18a = { roll: _0x172, name: _0x10a[0] || '' };
 var _0x18d = [];
 var _0x18e = [];
 _0x10a.slice(1).forEach(function(_0xb7) {
@@ -1782,28 +1787,28 @@ _0xb3.innerHTML = [
 function _0x3c() {
 var _0x1ac = _0x21();
 return [
-{ icon: '🏫', bg: '#e0f2fe', _0x4ae: 'Institution Name, Address & Crest Logo', _0x2a8: 'School name, campus address, logo upload & academic year', keywords: 'institution school name address logo crest year প্রতিষ্ঠানের নাম ঠিকানা লোগো বছর', _0x420: 'hub-go-settings', target: 'top' },
-{ icon: '🔄', bg: '#e0f2fe', _0x4ae: 'Class, Section, Shift & Custom Section/Shift', _0x2a8: 'Switch active class, add new class, custom section & custom shift', keywords: 'class section shift custom switch new class শ্রেণি সেকশন শিফট কাস্টম', _0x420: 'hub-go-settings', target: 'top' },
-{ icon: '📅', bg: '#ffedd5', _0x4ae: 'Semester / Exam Names (Half Yearly, Annual, Custom)', _0x2a8: 'Switch active exam or add custom semester/exam names', keywords: 'exam semester half yearly annual custom পরীক্ষার নাম সেমিস্টার', _0x420: 'hub-go-settings', target: 'top' },
-{ icon: '📋', bg: '#dcfce7', _0x4ae: 'Copy Subjects & Copy Signatures Between Classes', _0x2a8: 'Copy subjects or signature blocks from another class', keywords: 'copy subjects signatures duplicate অন্য ক্লাস কপি সাবজেক্ট সিগনেচার', _0x420: 'hub-go-settings', target: 'top' },
-{ icon: '📚', bg: '#ede9fe', _0x4ae: 'Subjects & Subject Teachers', _0x2a8: 'Add/edit subjects, teacher full name & short name (' + _0x1ac.subjects.length + ' subjects)', keywords: 'subject teacher short name add delete বিষয় শিক্ষক সংক্ষিপ্ত নাম', _0x420: 'hub-go-settings', target: 'subjects' },
-{ icon: '📝', bg: '#ffedd5', _0x4ae: 'Weekly Quiz Dates, Subjects & Full Marks', _0x2a8: 'Create single or weekly rotating quiz dates, topics & full marks', keywords: 'quiz date weekly rotating full marks topic কুইজ তারিখ বিষয় পূর্ণমান', _0x420: 'hub-go-quizzes', mode: 'quiz' },
-{ icon: '🎯', bg: '#fef3c7', _0x4ae: 'Model Test Dates & Subjects', _0x2a8: 'Model exam names, dates & subject-wise MCQ/CQ/Prac marks', keywords: 'model test mcq cq practical full marks subject wise মডেল টেস্ট', _0x420: 'hub-go-quizzes', mode: 'model' },
-{ icon: '✍️', bg: '#e0f2fe', _0x4ae: 'Marks Entry (Manual, Paste, Excel/Sheet, OCR)', _0x2a8: 'Enter or import Weekly Quiz & Model Test marks via paste/OCR', keywords: 'marks entry paste excel google sheet ocr camera gallery নম্বর এন্ট্রি পেস্ট', _0x420: 'nav-view', _0x421: 'marks' },
-{ icon: '📆', bg: '#dcfce7', _0x4ae: 'Daily Attendance & 50-Mark Continuous Assessment', _0x2a8: 'Daily roll call, working days, presence slab (15), diary, punctuation', keywords: 'attendance daily roll call working days presence slab diary punctuation 50 হাজিরা উপস্থিতি মূল্যায়ন', _0x420: 'nav-view', _0x421: 'attendance' },
-{ icon: '📊', bg: '#dcfce7', _0x4ae: 'Quiz Tabulation Sheet Settings (Columns, Short Name, Signatures)', _0x2a8: 'Short name picker, custom formula columns, paper size, margins & signatures', keywords: 'quiz tabulation sheet short name custom column formula paper size margin signature সিগনেচার ট্যাবুলেশন', _0x420: 'hub-go-results', _0x437: 'quizTab', _0xd4: 'settings' },
-{ icon: '📋', bg: '#ccfbf1', _0x4ae: 'Model Tabulation Sheet Settings (GPA, Grade, Signatures)', _0x2a8: 'Model test columns, GPA/Grade, custom columns, paper size & signatures', keywords: 'model tabulation gpa grade merit paper size margin signature মডেল ট্যাবুলেশন', _0x420: 'hub-go-results', _0x437: 'modelTab', _0xd4: 'settings' },
-{ icon: '📈', bg: '#fae8ff', _0x4ae: 'Semester Quiz Conversion Sheet Settings (50 / 60 / Custom)', _0x2a8: 'Convert quiz marks to 50, 60 or custom scale, whole/decimal & signatures', keywords: 'conversion scale 50 60 custom decimal whole combined সিগনেচার কনভার্সন স্কেল', _0x420: 'hub-go-results', _0x437: 'conversion', _0xd4: 'settings' },
-{ icon: '🎓', bg: '#fce7f3', _0x4ae: 'MarkSheet Generator (Single & Batch Report Cards)', _0x2a8: 'Generate individual or full-class progress report cards & remarks', keywords: 'marksheet report card single batch remarks progress মার্কশিট রিপোর্ট কার্ড', _0x420: 'hub-go-results', _0x437: 'marksheet', _0xd4: 'print' },
-{ icon: '📊', bg: '#ccfbf1', _0x4ae: 'Result Summary & Analytics (Subject, Month & Model)', _0x2a8: 'Subject-wise quiz summary, month-wise quiz trend & model test report', keywords: 'summary analytics subject month model pass fail grade merit সামারি বিশ্লেষণ', _0x420: 'hub-go-results', _0x437: 'summary', _0xd4: 'print' },
-{ icon: '📉', bg: '#fee2e2', _0x4ae: 'Weak Students List (Monthly Printable Sheet)', _0x2a8: 'Subject-wise MCQ & Written marks, custom pass limit & guardian signature', keywords: 'weak students monthly guardian sign mcq written threshold দুর্বল শিক্ষার্থী অভিভাবক স্বাক্ষর', _0x420: 'hub-go-results', _0x437: 'weakList', _0xd4: 'print' },
-{ icon: '🧾', bg: '#e0e7ff', _0x4ae: 'Subject Teacher Mark Sheet Setup & Generation', _0x2a8: 'Subject-wise roll range, pass marks, A4/Legal portrait mark sheet', keywords: 'subject teacher mark sheet pass mark roll range legal portrait বিষয় শিক্ষক মার্কশিট', _0x420: 'hub-go-stms' },
-{ icon: '👥', bg: '#e0e7ff', _0x4ae: 'Students Roster & Smart Import', _0x2a8: 'Add students, edit roll/name, guardian info, paste/Excel/OCR import', keywords: 'students roster add edit import guardian father mother phone শিক্ষার্থী রোল নাম', _0x420: 'nav-view', _0x421: 'students' },
-{ icon: '📞', bg: '#ccfbf1', _0x4ae: 'Students Directory (Area & Occupation Filter)', _0x2a8: 'Search guardian contacts, filter by area/occupation, Call & SMS', keywords: 'directory contact call sms area occupation guardian ফোন কল এলাকা পেশা', _0x420: 'nav-view', _0x421: 'directory' },
-{ icon: '🚩', bg: '#fee2e2', _0x4ae: 'Red Flag Alerts, Weak List & PTM Sheet', _0x2a8: 'Absence alerts, subject-wise weak students & PTM signature sheet', keywords: 'red flag weak students ptm parent teacher meeting absent alert দুর্বল শিক্ষার্থী অভিভাবক সভা', _0x420: 'nav-view', _0x421: 'redflag' },
-{ icon: '👤', bg: '#fce7f3', _0x4ae: 'My Profile, Photo & 4-Digit Security PIN Lock', _0x2a8: 'Teacher name, photo, designation, phone, PIN lock & security question', keywords: 'profile photo designation phone pin lock security question recovery প্রোফাইল ছবি পিন লক', _0x420: 'open-profile-modal' },
-{ icon: '💾', bg: '#fef9c3', _0x4ae: 'Save, Share & Restore Backup (.json)', _0x2a8: 'Download backup file, share backup or restore device data', keywords: 'backup restore save share json export import ব্যাকআপ রিস্টোর', _0x420: 'open-backup-modal' },
-{ icon: '🌙', bg: 'var(--surface-sub)', _0x4ae: 'Switch Light / Dark Theme Mode', _0x2a8: 'Toggle between Light Mode and Dark Mode interface', keywords: 'theme dark light mode night থিম ডার্ক লাইট মোড', _0x420: 'toggle-theme' }
+{ icon: '🏫', bg: '#e0f2fe', title: 'Institution Name, Address & Crest Logo', desc: 'School name, campus address, logo upload & academic year', keywords: 'institution school name address logo crest year প্রতিষ্ঠানের নাম ঠিকানা লোগো বছর', action: 'hub-go-settings', target: 'top' },
+{ icon: '🔄', bg: '#e0f2fe', title: 'Class, Section, Shift & Custom Section/Shift', desc: 'Switch active class, add new class, custom section & custom shift', keywords: 'class section shift custom switch new class শ্রেণি সেকশন শিফট কাস্টম', action: 'hub-go-settings', target: 'top' },
+{ icon: '📅', bg: '#ffedd5', title: 'Semester / Exam Names (Half Yearly, Annual, Custom)', desc: 'Switch active exam or add custom semester/exam names', keywords: 'exam semester half yearly annual custom পরীক্ষার নাম সেমিস্টার', action: 'hub-go-settings', target: 'top' },
+{ icon: '📋', bg: '#dcfce7', title: 'Copy Subjects & Copy Signatures Between Classes', desc: 'Copy subjects or signature blocks from another class', keywords: 'copy subjects signatures duplicate অন্য ক্লাস কপি সাবজেক্ট সিগনেচার', action: 'hub-go-settings', target: 'top' },
+{ icon: '📚', bg: '#ede9fe', title: 'Subjects & Subject Teachers', desc: 'Add/edit subjects, teacher full name & short name (' + _0x1ac.subjects.length + ' subjects)', keywords: 'subject teacher short name add delete বিষয় শিক্ষক সংক্ষিপ্ত নাম', action: 'hub-go-settings', target: 'subjects' },
+{ icon: '📝', bg: '#ffedd5', title: 'Weekly Quiz Dates, Subjects & Full Marks', desc: 'Create single or weekly rotating quiz dates, topics & full marks', keywords: 'quiz date weekly rotating full marks topic কুইজ তারিখ বিষয় পূর্ণমান', action: 'hub-go-quizzes', mode: 'quiz' },
+{ icon: '🎯', bg: '#fef3c7', title: 'Model Test Dates & Subjects', desc: 'Model exam names, dates & subject-wise MCQ/CQ/Prac marks', keywords: 'model test mcq cq practical full marks subject wise মডেল টেস্ট', action: 'hub-go-quizzes', mode: 'model' },
+{ icon: '✍️', bg: '#e0f2fe', title: 'Marks Entry (Manual, Paste, Excel/Sheet, OCR)', desc: 'Enter or import Weekly Quiz & Model Test marks via paste/OCR', keywords: 'marks entry paste excel google sheet ocr camera gallery নম্বর এন্ট্রি পেস্ট', action: 'nav-view', view: 'marks' },
+{ icon: '📆', bg: '#dcfce7', title: 'Daily Attendance & 50-Mark Continuous Assessment', desc: 'Daily roll call, working days, presence slab (15), diary, punctuation', keywords: 'attendance daily roll call working days presence slab diary punctuation 50 হাজিরা উপস্থিতি মূল্যায়ন', action: 'nav-view', view: 'attendance' },
+{ icon: '📊', bg: '#dcfce7', title: 'Quiz Tabulation Sheet Settings (Columns, Short Name, Signatures)', desc: 'Short name picker, custom formula columns, paper size, margins & signatures', keywords: 'quiz tabulation sheet short name custom column formula paper size margin signature সিগনেচার ট্যাবুলেশন', action: 'hub-go-results', tab: 'quizTab', sub: 'settings' },
+{ icon: '📋', bg: '#ccfbf1', title: 'Model Tabulation Sheet Settings (GPA, Grade, Signatures)', desc: 'Model test columns, GPA/Grade, custom columns, paper size & signatures', keywords: 'model tabulation gpa grade merit paper size margin signature মডেল ট্যাবুলেশন', action: 'hub-go-results', tab: 'modelTab', sub: 'settings' },
+{ icon: '📈', bg: '#fae8ff', title: 'Semester Quiz Conversion Sheet Settings (50 / 60 / Custom)', desc: 'Convert quiz marks to 50, 60 or custom scale, whole/decimal & signatures', keywords: 'conversion scale 50 60 custom decimal whole combined সিগনেচার কনভার্সন স্কেল', action: 'hub-go-results', tab: 'conversion', sub: 'settings' },
+{ icon: '🎓', bg: '#fce7f3', title: 'MarkSheet Generator (Single & Batch Report Cards)', desc: 'Generate individual or full-class progress report cards & remarks', keywords: 'marksheet report card single batch remarks progress মার্কশিট রিপোর্ট কার্ড', action: 'hub-go-results', tab: 'marksheet', sub: 'print' },
+{ icon: '📊', bg: '#ccfbf1', title: 'Result Summary & Analytics (Subject, Month & Model)', desc: 'Subject-wise quiz summary, month-wise quiz trend & model test report', keywords: 'summary analytics subject month model pass fail grade merit সামারি বিশ্লেষণ', action: 'hub-go-results', tab: 'summary', sub: 'print' },
+{ icon: '📉', bg: '#fee2e2', title: 'Weak Students List (Monthly Printable Sheet)', desc: 'Subject-wise MCQ & Written marks, custom pass limit & guardian signature', keywords: 'weak students monthly guardian sign mcq written threshold দুর্বল শিক্ষার্থী অভিভাবক স্বাক্ষর', action: 'hub-go-results', tab: 'weakList', sub: 'print' },
+{ icon: '🧾', bg: '#e0e7ff', title: 'Subject Teacher Mark Sheet Setup & Generation', desc: 'Subject-wise roll range, pass marks, A4/Legal portrait mark sheet', keywords: 'subject teacher mark sheet pass mark roll range legal portrait বিষয় শিক্ষক মার্কশিট', action: 'hub-go-stms' },
+{ icon: '👥', bg: '#e0e7ff', title: 'Students Roster & Smart Import', desc: 'Add students, edit roll/name, guardian info, paste/Excel/OCR import', keywords: 'students roster add edit import guardian father mother phone শিক্ষার্থী রোল নাম', action: 'nav-view', view: 'students' },
+{ icon: '📞', bg: '#ccfbf1', title: 'Students Directory (Area & Occupation Filter)', desc: 'Search guardian contacts, filter by area/occupation, Call & SMS', keywords: 'directory contact call sms area occupation guardian ফোন কল এলাকা পেশা', action: 'nav-view', view: 'directory' },
+{ icon: '🚩', bg: '#fee2e2', title: 'Red Flag Alerts, Weak List & PTM Sheet', desc: 'Absence alerts, subject-wise weak students & PTM signature sheet', keywords: 'red flag weak students ptm parent teacher meeting absent alert দুর্বল শিক্ষার্থী অভিভাবক সভা', action: 'nav-view', view: 'redflag' },
+{ icon: '👤', bg: '#fce7f3', title: 'My Profile, Photo & 4-Digit Security PIN Lock', desc: 'Teacher name, photo, designation, phone, PIN lock & security question', keywords: 'profile photo designation phone pin lock security question recovery প্রোফাইল ছবি পিন লক', action: 'open-profile-modal' },
+{ icon: '💾', bg: '#fef9c3', title: 'Save, Share & Restore Backup (.json)', desc: 'Download backup file, share backup or restore device data', keywords: 'backup restore save share json export import ব্যাকআপ রিস্টোর', action: 'open-backup-modal' },
+{ icon: '🌙', bg: 'var(--surface-sub)', title: 'Switch Light / Dark Theme Mode', desc: 'Toggle between Light Mode and Dark Mode interface', keywords: 'theme dark light mode night থিম ডার্ক লাইট মোড', action: 'toggle-theme' }
 ];
 }
 function _0x3d(rawQ) {
@@ -2109,8 +2114,8 @@ var _0x1ac = _0x21();
 var _0x1bf = _0x1ac.institution && _0x1ac.institution.trim() ? _0x1ac.institution.trim() : 'Your Institution Name';
 if (!Array.isArray(_0x1ac.attTerms) || !_0x1ac.attTerms.length) {
 _0x1ac.attTerms = [
-{ id: 'halfYearly', label: 'Half-Yearly', _0x2a8: 'Jan – Jun', _0xb9: ['Jan','Feb','Mar','Apr','May','Jun'] },
-{ id: 'annual', label: 'Annual', _0x2a8: 'Jul – Dec', _0xb9: ['Jul','Aug','Sep','Oct','Nov','Dec'] }
+{ id: 'halfYearly', label: 'Half-Yearly', desc: 'Jan – Jun', months: ['Jan','Feb','Mar','Apr','May','Jun'] },
+{ id: 'annual', label: 'Annual', desc: 'Jul – Dec', months: ['Jul','Aug','Sep','Oct','Nov','Dec'] }
 ];
 }
 if (!_0x1ac.attTerms.some(function(t) { return t.id === _0x114; })) {
@@ -4922,7 +4927,7 @@ if (_0x34f) _0x12b = _0x34f.value;
 function _0x6c(text, _0xaa, _0x368, _0x148) {
 var _0x16d = _0x8(String(text || '')).replace(/\r/g, '').split('\n');
 if (_0x16d.length && _0x16d[_0x16d.length - 1] === '') _0x16d.pop();
-var _0x26c = { _0x20e: [], skipped: 0, blanks: [] };
+var _0x26c = { items: [], skipped: 0, blanks: [] };
 var _0x350 = [];
 if (_0xaa.mcq) _0x350.push('mcq');
 if (_0xaa.wr) _0x350.push('cq');
@@ -4953,7 +4958,7 @@ _0x350.forEach(function(_0x13e, _0x153) {
 var _0xc4 = (_0x173[_0x153] || '').trim();
 _0x356[_0x13e] = (_0xc4 === '' || isNaN(Number(_0xc4))) ? 0 : Number(_0xc4);
 });
-_0x26c.items.push({ _0x172: _0x354, absent: false, _0x356: _0x356 });
+_0x26c.items.push({ _0x172: _0x354, absent: false, vals: _0x356 });
 } else {
 var _0x357 = _0x368[_0x353];
 _0x353++;
@@ -4975,7 +4980,7 @@ _0x350.forEach(function(_0x13e, _0x153) {
 var _0x35a = (_0x358[_0x153] || '').trim();
 _0x359[_0x13e] = (_0x35a === '' || isNaN(Number(_0x35a))) ? 0 : Number(_0x35a);
 });
-_0x26c.items.push({ _0x172: _0x357, absent: false, _0x356: _0x359 });
+_0x26c.items.push({ _0x172: _0x357, absent: false, vals: _0x359 });
 }
 });
 return _0x26c;
@@ -5010,16 +5015,16 @@ return _0x198.join('');
 function _0x6e() {
 var _0x1ac = _0x21();
 var _0x20e = [
-{ icon: '🏫', bg: '#e0f2fe', _0x4ae: 'Institution, Class & Exam Names', _0x2a8: 'Institution name, address, section, shift, crest & semester names', _0x420: 'hub-go-settings', target: 'top' },
-{ icon: '📚', bg: '#ede9fe', _0x4ae: 'Subjects & Subject Teachers', _0x2a8: 'Add/edit subjects, full teacher names & short names (' + _0x1ac.subjects.length + ' subjects)', _0x420: 'hub-go-settings', target: 'subjects' },
-{ icon: '📝', bg: '#ffedd5', _0x4ae: 'Weekly Quiz Dates & Subjects', _0x2a8: 'Single & weekly rotating quiz dates, topics & full marks (' + _0x1ac.quizzes.length + ')', _0x420: 'hub-go-quizzes', mode: 'quiz' },
-{ icon: '🎯', bg: '#fef3c7', _0x4ae: 'Model Test Dates & Subjects', _0x2a8: 'Model exam names, dates & subject-wise MCQ/CQ/Prac marks (' + _0x1ac.modelTests.length + ')', _0x420: 'hub-go-quizzes', mode: 'model' },
-{ icon: '📊', bg: '#dcfce7', _0x4ae: 'Quiz Tabulation Sheet Settings', _0x2a8: 'Short names, columns, custom formulas, paper size & signatures', _0x420: 'hub-go-results', _0x437: 'quizTab', _0xd4: 'settings' },
-{ icon: '📋', bg: '#ccfbf1', _0x4ae: 'Model Tabulation Sheet Settings', _0x2a8: 'Model test columns, GPA/Grade, custom columns & page setup', _0x420: 'hub-go-results', _0x437: 'modelTab', _0xd4: 'settings' },
-{ icon: '📈', bg: '#fae8ff', _0x4ae: 'Semester Quiz Conversion Settings', _0x2a8: '50/60/Custom scale, whole/decimal format & page setup', _0x420: 'hub-go-results', _0x437: 'conversion', _0xd4: 'settings' },
-{ icon: '🧾', bg: '#e0e7ff', _0x4ae: 'Subject Teacher Mark Sheet Setup', _0x2a8: 'Subject-wise roll range, pass marks & student names', _0x420: 'hub-go-stms' },
-{ icon: '👤', bg: '#fce7f3', _0x4ae: 'My Profile, Photo & Security PIN', _0x2a8: 'Teacher profile, designation, phone & 4-digit PIN lock', _0x420: 'open-profile-modal' },
-{ icon: '💾', bg: '#fef9c3', _0x4ae: 'Save & Restore Backup', _0x2a8: 'Download .json backup, share or restore device data', _0x420: 'open-backup-modal' }
+{ icon: '🏫', bg: '#e0f2fe', title: 'Institution, Class & Exam Names', desc: 'Institution name, address, section, shift, crest & semester names', action: 'hub-go-settings', target: 'top' },
+{ icon: '📚', bg: '#ede9fe', title: 'Subjects & Subject Teachers', desc: 'Add/edit subjects, full teacher names & short names (' + _0x1ac.subjects.length + ' subjects)', action: 'hub-go-settings', target: 'subjects' },
+{ icon: '📝', bg: '#ffedd5', title: 'Weekly Quiz Dates & Subjects', desc: 'Single & weekly rotating quiz dates, topics & full marks (' + _0x1ac.quizzes.length + ')', action: 'hub-go-quizzes', mode: 'quiz' },
+{ icon: '🎯', bg: '#fef3c7', title: 'Model Test Dates & Subjects', desc: 'Model exam names, dates & subject-wise MCQ/CQ/Prac marks (' + _0x1ac.modelTests.length + ')', action: 'hub-go-quizzes', mode: 'model' },
+{ icon: '📊', bg: '#dcfce7', title: 'Quiz Tabulation Sheet Settings', desc: 'Short names, columns, custom formulas, paper size & signatures', action: 'hub-go-results', tab: 'quizTab', sub: 'settings' },
+{ icon: '📋', bg: '#ccfbf1', title: 'Model Tabulation Sheet Settings', desc: 'Model test columns, GPA/Grade, custom columns & page setup', action: 'hub-go-results', tab: 'modelTab', sub: 'settings' },
+{ icon: '📈', bg: '#fae8ff', title: 'Semester Quiz Conversion Settings', desc: '50/60/Custom scale, whole/decimal format & page setup', action: 'hub-go-results', tab: 'conversion', sub: 'settings' },
+{ icon: '🧾', bg: '#e0e7ff', title: 'Subject Teacher Mark Sheet Setup', desc: 'Subject-wise roll range, pass marks & student names', action: 'hub-go-stms' },
+{ icon: '👤', bg: '#fce7f3', title: 'My Profile, Photo & Security PIN', desc: 'Teacher profile, designation, phone & 4-digit PIN lock', action: 'open-profile-modal' },
+{ icon: '💾', bg: '#fef9c3', title: 'Save & Restore Backup', desc: 'Download .json backup, share or restore device data', action: 'open-backup-modal' }
 ];
 return [
 '<div class="card" style="padding:13px 15px;">',
@@ -5715,6 +5720,7 @@ _0x198.push('<p style="text-align:center; color:var(--muted); font-size:13px;">N
 return _0x198.join('');
 }
 _0x198.push(
+'<div style="margin-bottom:9px;"><button type="button" class="btn btn-danger btn-sm btn-block" data-action="bulk-clear-students">🗑️ Clear All Students</button></div>',
 '<input type="text" value="' + _0xf(_0x118) + '" placeholder="Search student roll (বাংলা/English) or name..." data-input="st-search" style="margin-bottom:9px;" />',
 '<div class="table-wrap"><table><thead><tr><th>Roll</th><th>Student Name</th><th>Actions</th></tr></thead><tbody id="studentsTableBody">',
 _0x73(_0xd2),
@@ -6030,8 +6036,18 @@ _0x3cb[_0x3c7] = (_0x3cb[_0x3c7] || 0) + 1;
 }
 }
 });
-var _0x3d1 = Object.keys(_0x3ca).sort();
-var _0x3d2 = Object.keys(_0x3cb).sort();
+var _0xisOther = function(lbl) {
+  var _0xt = String(lbl || '').trim().toLowerCase();
+  return _0xt === 'other / unspecified' || _0xt === 'others / unspecified' || _0xt === 'others' || _0xt === 'other' || _0xt === 'unspecified';
+};
+var _0xalphaSort = function(a, b) {
+  var _0xaIs = _0xisOther(a) ? 1 : 0;
+  var _0xbIs = _0xisOther(b) ? 1 : 0;
+  if (_0xaIs !== _0xbIs) return _0xaIs - _0xbIs;
+  return String(a).localeCompare(String(b), undefined, { sensitivity: 'base' });
+};
+var _0x3d1 = Object.keys(_0x3ca).sort(_0xalphaSort);
+var _0x3d2 = Object.keys(_0x3cb).sort(_0xalphaSort);
 var _0x3d3 = _0x10e === 'father' ? "Father's Occupation" : (_0x10e === 'mother' ? "Mother's Occupation" : 'All Occupations');
 var _0x3d4 = 'All Students (' + _0x99.length + ')';
 if (_0x10b === 'area' && _0x10c) {
@@ -7269,7 +7285,7 @@ var _0x443 = _0x6c(_0x135, _0x441, _0x442, _0x43f);
 var _0x444 = 0;
 _0x443.items.forEach(function(_0x240) {
 if (_0x240.absent) {
-_0x31(_0x1ac, _0x240.roll, { _0x175: '', _0x176: '', _0x177: '', absent: true }, _0x43d);
+_0x31(_0x1ac, _0x240.roll, { mcq: '', cq: '', prac: '', absent: true }, _0x43d);
 } else {
 var _0x445 = _0x43d
 ? (((_0x1ac.modelMarks[_0x147.id] || {})[_0xed] || {})[_0x240.roll] || { _0x175: '', _0x176: '', _0x177: '', absent: false })
@@ -7317,8 +7333,8 @@ else {
 if (!Array.isArray(_0x1ac.attTerms)) _0x1ac.attTerms = [];
 var _0x449 = 'term_' + Date.now();
 var _0x44a = (_0x2d(_0x1ac, _0x114).months || ['Jan','Feb','Mar','Apr','May','Jun']).slice();
-_0x1ac.attTerms.push({ id: _0x449, label: _0x233, _0x2a8: _0x44a.join(', '), _0xb9: _0x44a });
-_0x1ac.attendance[_0x449] = { workingDays: 103, _0xb9: _0x44a, records: {} };
+_0x1ac.attTerms.push({ id: _0x449, label: _0x233, desc: _0x44a.join(', '), months: _0x44a });
+_0x1ac.attendance[_0x449] = { workingDays: 103, months: _0x44a, records: {} };
 _0x114 = _0x449;
 _0x18();
 render();
@@ -7911,7 +7927,7 @@ var _0x4be = parseInt(_0x8(document.getElementById('indStRoll').value), 10);
 var _0x4bf = (document.getElementById('indStName').value || '').trim();
 if (!_0x4be || !_0x4bf) return _0x23('⚠️ Enter Roll and Student Name.');
 var _0x4c0 = {
-_0x172: _0x4be,
+roll: _0x4be,
 name: _0x4bf,
 gender: document.getElementById('indStGender').value,
 isSample: false,
@@ -7952,6 +7968,15 @@ _0x23('✅ Student updated!');
 var _0x4c4 = Number(target.getAttribute('data-roll'));
 _0x117 = _0x117 === _0x4c4 ? null : _0x4c4;
 render();
+} else if (_0x420 === 'bulk-clear-students') {
+_0x60('⚠️ Warning: Clear All Students?', 'All <strong>' + _0x1ac.students.length + '</strong> students in this class roster will be permanently removed.', 'Clear All', function() {
+_0x1ac.students = [];
+_0x116 = null;
+_0x117 = null;
+_0x18();
+render();
+_0x23('🗑️ All students cleared.');
+});
 } else if (_0x420 === 'del-st') {
 var _0x4c5 = Number(target.getAttribute('data-roll'));
 _0x1ac.students = _0x1ac.students.filter(function(_0x13f) { return _0x13f.roll !== _0x4c5; });
@@ -8097,7 +8122,7 @@ render();
 _0x23('✅ Added "' + _0x4df + '"');
 } else if (_0x420 === 'add-inline-sub') {
 var _0x4e0 = 'sub_' + Date.now();
-_0x1ac.subjects.push({ id: _0x4e0, name: '', teacher: '', shortTeacher: '', _0x25f: true });
+_0x1ac.subjects.push({ id: _0x4e0, name: '', teacher: '', shortTeacher: '', hasMcq: true });
 _0x18();
 render();
 setTimeout(function() {
@@ -8247,7 +8272,7 @@ var _0x4f5 = _0x1ac.students.find(function(_0x13f) { return _0x13f.roll === _0x4
 if (_0x4f5) {
 _0x4f5.name = _0x4f4;
 } else {
-_0x1ac.students.push({ _0x172: _0x4f3, name: _0x4f4, gender: 'Male', isSample: false, father: '', mother: '', phone: '', area: '', fatherOcc: '', motherOcc: '' });
+_0x1ac.students.push({ roll: _0x4f3, name: _0x4f4, gender: 'Male', isSample: false, father: '', mother: '', phone: '', area: '', fatherOcc: '', motherOcc: '' });
 }
 }
 }
@@ -8286,7 +8311,7 @@ var _0x502 = _0x59(_0x4f9, _0x4fa);
 var _0x503 = 0, absP = 0;
 _0x500.items.forEach(function(_0x240) {
 if (_0x240.absent) {
-_0x502[_0x240.roll] = { _0x175: '', _0x176: '', _0x177: '', absent: true };
+_0x502[_0x240.roll] = { mcq: '', cq: '', prac: '', absent: true };
 absP++;
 } else {
 var _0x30f = _0x502[_0x240.roll] || { _0x175: '', _0x176: '', _0x177: '', absent: false };
